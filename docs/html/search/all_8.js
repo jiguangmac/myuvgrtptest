@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['send_5fapp_5fpacket_65',['send_app_packet',['../classuvgrtp_1_1rtcp.html#ad70c9ccdde9075e45a453f00591a522b',1,'uvgrtp::rtcp']]],
-  ['send_5fbye_5fpacket_66',['send_bye_packet',['../classuvgrtp_1_1rtcp.html#a2b831698320212e382e3d565e62d31c4',1,'uvgrtp::rtcp']]],
-  ['send_5fsdes_5fpacket_67',['send_sdes_packet',['../classuvgrtp_1_1rtcp.html#aa7499b5ea9797a7a55727c3699dc7df6',1,'uvgrtp::rtcp']]],
-  ['session_68',['session',['../classuvgrtp_1_1session.html',1,'uvgrtp']]],
-  ['set_5fts_5finfo_69',['set_ts_info',['../classuvgrtp_1_1rtcp.html#a5d0d06f9b4b7779d96d8d60938627316',1,'uvgrtp::rtcp']]]
+  ['ntp_5flsw_0',['ntp_lsw',['../structuvgrtp_1_1frame_1_1rtcp__sender__info.html#a7c80f6082983dae0f3a5eea55a7c8ef6',1,'uvgrtp::frame::rtcp_sender_info']]],
+  ['ntp_5fmsw_1',['ntp_msw',['../structuvgrtp_1_1frame_1_1rtcp__sender__info.html#ae22a2bcad293efb1d642762d3eac3143',1,'uvgrtp::frame::rtcp_sender_info']]]
 ];
