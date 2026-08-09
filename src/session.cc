@@ -8,6 +8,8 @@
 #include "zrtp.hh"
 #include "debug.hh"
 
+#include <algorithm>
+
 namespace uvgrtp {
 
     class session_impl {

@@ -15,6 +15,7 @@ add_executable(sync_sender)      # Syncing streams example, sender
 add_executable(sync_receiver)    # Syncing streams example, receiver
 add_executable(v3c_receiver)
 add_executable(v3c_sender)
+add_executable(reconnection_demo)
 
 # Sources
 target_sources(binding           PRIVATE binding.cc)
@@ -32,6 +33,7 @@ target_sources(sync_sender       PRIVATE sync_sender.cc)
 target_sources(sync_receiver     PRIVATE sync_receiver.cc)
 target_sources(v3c_receiver      PRIVATE v3c_receiver.cc v3c/v3c_util.cc v3c/v3c_util.hh)
 target_sources(v3c_sender        PRIVATE v3c_sender.cc v3c/v3c_util.cc v3c/v3c_util.hh)
+target_sources(reconnection_demo PRIVATE reconnection_demo.cc)
 
 # V3C Utility files
 target_include_directories(v3c_receiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} v3c)
@@ -63,3 +65,4 @@ target_link_libraries(sync_sender       PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(sync_receiver     PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(v3c_receiver  PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(v3c_sender    PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
+target_link_libraries(reconnection_demo  PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
