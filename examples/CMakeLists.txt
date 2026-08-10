@@ -17,6 +17,8 @@ add_executable(v3c_receiver)
 add_executable(v3c_sender)
 add_executable(reconnection_demo)
 add_executable(connection_state_demo)
+add_executable(ultrasound_sender)
+add_executable(ultrasound_receiver)
 
 # Sources
 target_sources(binding           PRIVATE binding.cc)
@@ -37,9 +39,25 @@ target_sources(v3c_sender        PRIVATE v3c_sender.cc v3c/v3c_util.cc v3c/v3c_u
 target_sources(reconnection_demo PRIVATE reconnection_demo.cc)
 target_sources(connection_state_demo PRIVATE connection_state_demo.cc)
 
+set(ULTRASOUND_DIR ${CMAKE_CURRENT_SOURCE_DIR}/ultrasound)
+target_sources(ultrasound_sender PRIVATE
+    ${ULTRASOUND_DIR}/ultrasound_sender.cc
+    ${ULTRASOUND_DIR}/qoi_codec.cc
+    ${ULTRASOUND_DIR}/image_generator.cc
+    ${ULTRASOUND_DIR}/rtp_transmitter.cc
+)
+target_sources(ultrasound_receiver PRIVATE
+    ${ULTRASOUND_DIR}/ultrasound_receiver.cc
+    ${ULTRASOUND_DIR}/qoi_codec.cc
+    ${ULTRASOUND_DIR}/rtp_receiver.cc
+)
+
 # V3C Utility files
 target_include_directories(v3c_receiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} v3c)
 target_include_directories(v3c_sender PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} v3c)
+
+target_include_directories(ultrasound_sender PRIVATE ${ULTRASOUND_DIR})
+target_include_directories(ultrasound_receiver PRIVATE ${ULTRASOUND_DIR})
 
 # set crypto++ to be linked in examples if available
 if (NOT UVGRTP_DISABLE_CRYPTO AND CRYPTOPP_FOUND)
@@ -69,3 +87,5 @@ target_link_libraries(v3c_receiver  PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(v3c_sender    PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(reconnection_demo  PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
 target_link_libraries(connection_state_demo  PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
+target_link_libraries(ultrasound_sender   PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
+target_link_libraries(ultrasound_receiver PRIVATE uvgrtp ${CRYPTOPP_LIB_NAME})
