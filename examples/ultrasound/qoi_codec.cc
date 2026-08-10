@@ -50,16 +50,20 @@ QoiDecodeResult QoiCodec::decode(const uint8_t* data, size_t size)
         return result;
     }
 
+    // qoi_decode allocates w*h*3 bytes when 3-channel output is requested,
+    // regardless of desc.channels (which comes from the file header and may
+    // be 4). Use the requested channel count, not desc.channels, to avoid an
+    // out-of-bounds read when decoding 4-channel QOI files.
     size_t pixel_bytes = static_cast<size_t>(desc.width) *
                          static_cast<size_t>(desc.height) *
-                         static_cast<size_t>(desc.channels);
+                         3;
 
     result.pixels.assign(
         static_cast<const uint8_t*>(pixels),
         static_cast<const uint8_t*>(pixels) + pixel_bytes);
     result.width    = static_cast<uint32_t>(desc.width);
     result.height   = static_cast<uint32_t>(desc.height);
-    result.channels = static_cast<uint32_t>(desc.channels);
+    result.channels = 3;
 
     free(pixels);
     return result;
