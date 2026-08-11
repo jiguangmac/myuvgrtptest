@@ -39,6 +39,11 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    if (fps == 0) {
+        std::cerr << "[SENDER] Error: --fps must be greater than 0 (got 0)." << std::endl;
+        return 1;
+    }
+
     // ---- Initialize modules ----
     ImageGenerator::Config gen_cfg;
     gen_cfg.width  = width;
